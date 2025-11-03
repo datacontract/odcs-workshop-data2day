@@ -1,4 +1,4 @@
-# Enrich your data contract
+# Iterate your data contract
 
 - set version to "1.0.0"
 - set status to "active"
@@ -8,7 +8,7 @@
 - BONUS: add more constraints
   - for every order_id in line item, there must exist an order_id in the orders table
   - order_total must be greater than or equal to 0
-  - think of your own constraints
+  - think of additional own constraints or things you want to add
 
 Documentation: https://bitol-io.github.io/open-data-contract-standard/latest/#sql
 
