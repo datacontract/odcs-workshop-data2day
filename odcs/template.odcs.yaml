@@ -1,0 +1,471 @@
+# REQUIRED The kind of file this is. Valid value is `DataContract`.
+kind: DataContract
+
+# REQUIRED Version of the standard used to build data contract.
+apiVersion: v3.0.2
+
+# REQUIRED A unique identifier to reduce risk of dataset name collisions, such as a UUID.
+# Example: 53581432-6c55-4ba2-a65f-72344a91553a
+id: <contract-id>
+
+# REQUIRED Current status of the dataset (e.g., proposed, draft, active, deprecated, retired).
+# Example: active
+status: <status>
+
+# Current version of the data contract (follows semantic versioning).
+# Example: 1.1.0
+version: <version>
+
+#
+# Name of the logical data domain.
+# Example: seller
+#domain: <domain>
+
+#
+# The name of the data product.
+# Example: my quantum
+#dataProduct: <data-product-name>
+
+#
+# Indicates the property the data is primarily associated with.
+# Example: ClimateQuantumInc
+tenant: Entropy Data
+
+#
+# High level description of the dataset.
+#description:
+#
+  # Purpose of the dataset.
+  # Example: Views built on top of the seller tables.
+#  purpose: <purpose>
+#
+  # Limitations of the dataset.
+  # Example: Data based on seller perspective, no buyer information
+#  limitations: <limitations>
+#
+  # Intended usage of the dataset.
+  # Example: Predict sales over time
+#  usage: <usage>
+#
+  # List of links to sources that provide more details on the dataset.
+#  authoritativeDefinitions:
+#
+    # Type of definition for authority (e.g., businessDefinition, videoTutorial, implementation).
+    # Example: privacy-statement
+#    - type: <type>
+#
+      # URL to the authority.
+      # Example: https://example.com/gdpr.pdf
+#      url: <url>
+
+#
+# List of servers where the datasets reside.
+#servers:
+#
+  # Identifier of the server.
+  # Example: my-postgres
+#  - server: <server-name>
+#
+    # Type of the server (e.g., postgres, snowflake, bigquery, s3, kafka, etc.).
+    # Example: postgres
+#    type: <server-type>
+#
+    # The host to the server.
+    # Example: localhost
+#    host: <host>
+#
+    # The port to the server.
+    # Example: 5432
+#    port: <port>
+#
+    # The name of the database.
+    # Example: pypl-edw
+#    database: <database>
+#
+    # The name of the schema in the database.
+    # Example: pp_access_views
+#    schema: <schema>
+
+#
+# A list of elements within the schema to be cataloged.
+#schema:
+#
+  # Name of the element.
+  # Example: tbl
+#  - name: <table-name>
+#
+    # Physical name.
+    # Example: tbl_1
+#    physicalName: <physical-name>
+#
+    # The physical element data type in the data source (e.g., table, view, topic, file).
+    # Example: table
+#    physicalType: <physical-type>
+#
+    # The business name of the element.
+    # Example: Core Payment Metrics
+#    businessName: <business-name>
+#
+    # Description of the element.
+    # Example: Provides core payment metrics
+#    description: <description>
+#
+    # List of links to sources that provide more details on the dataset.
+#    authoritativeDefinitions:
+#
+      # Example: https://catalog.data.gov/dataset/air-quality
+#      - url: <url>
+#
+        # Example: businessDefinition
+#        type: <type>
+#
+    # A list of tags to better categorize the element (e.g., finance, sensitive).
+    # Example: ['finance', 'payments']
+#    tags: [<tag1>, <tag2>]
+#
+    # Granular level of the data in the object (e.g., Aggregation by country).
+    # Example: Aggregation on columns txn_ref_dt, pmt_txn_id
+#    dataGranularityDescription: <granularity-description>
+#
+    # A list of properties for the object.
+#    properties:
+#
+      # Name of the element.
+      # Example: transaction_reference_date
+#      - name: <column-name>
+#
+        # Physical name.
+        # Example: txn_ref_dt
+#        physicalName: <physical-name>
+#
+        # Boolean value specifying whether the element is primary or not.
+        # Example: false
+#        primaryKey: <true|false>
+#
+        # If element is a primary key, the position of the primary key element (starts from 1).
+        # Example: -1
+#        primaryKeyPosition: <position>
+#
+        # The business name of the element.
+        # Example: transaction reference date
+#        businessName: <business-name>
+#
+        # The logical element data type (e.g., string, date, number, integer, object, array, boolean).
+        # Example: date
+#        logicalType: <logical-type>
+#
+        # The physical element data type in the data source (e.g., VARCHAR(2), DOUBLE, INT).
+        # Example: date
+#        physicalType: <physical-type>
+#
+        # Indicates if the element may contain Null values; possible values are true and false.
+        # Example: false
+#        required: <true|false>
+#
+        # Description of the element.
+        # Example: Reference date for transaction
+#        description: <description>
+#
+        # Indicates if the element is partitioned; possible values are true and false.
+        # Example: true
+#        partitioned: <true|false>
+#
+        # If element is used for partitioning, the position of the partition element (starts from 1).
+        # Example: 1
+#        partitionKeyPosition: <position>
+#
+        # True or false indicator; If element is considered a critical data element (CDE).
+        # Example: false
+#        criticalDataElement: <true|false>
+#
+        # A list of tags to better categorize the element.
+        # Example: []
+#        tags: [<tag1>, <tag2>]
+#
+        # Data classification (e.g., confidential, restricted, public).
+        # Example: public
+#        classification: <classification>
+#
+        # List of objects in the data source used in the transformation.
+        # Example: table_name_1
+#        transformSourceObjects:
+#          - <source-table>
+#
+        # Logic used in the element transformation.
+        # Example: sel t1.txn_dt as txn_ref_dt from table_name_1 as t1 where t1.txn_dt=date-3
+#        transformLogic: <transform-logic>
+#
+        # Describes the transform logic in very simple terms.
+        # Example: defines the logic in business terms; logic for dummies
+#        transformDescription: <transform-description>
+#
+        # List of sample element values.
+        # Example: "2022-10-03"
+#        examples:
+#          - <example-value>
+#
+        # A list of key/value pairs for custom properties.
+#        customProperties:
+#
+          # The name of the key (in camel case).
+          # Example: anonymizationStrategy
+#          - property: <property-name>
+#
+            # The value of the key.
+            # Example: none
+#            value: <property-value>
+
+#
+      # Example: rcvr_id
+#      - name: <column-name>
+#
+        # Example: true
+#        primaryKey: <true|false>
+#
+        # Example: 1
+#        primaryKeyPosition: <position>
+#
+        # Example: receiver id
+#        businessName: <business-name>
+#
+        # Example: string
+#        logicalType: <logical-type>
+#
+        # Example: varchar(18)
+#        physicalType: <physical-type>
+#
+        # Example: false
+#        required: <true|false>
+#
+        # Example: A description for column rcvr_id.
+#        description: <description>
+#
+        # Example: false
+#        partitioned: <true|false>
+#
+        # Example: -1
+#        partitionKeyPosition: <position>
+#
+        # Example: false
+#        criticalDataElement: <true|false>
+#
+        # Example: ['uid']
+#        tags: [<tag1>]
+#
+        # Example: restricted
+#        classification: <classification>
+#
+        # The element name within the dataset that contains the encrypted element value.
+        # Example: rcvr_id_encrypted
+#        encryptedName: <encrypted-column-name>
+#
+        # Data quality rules with all the relevant information for rule setup and execution.
+#        quality:
+#
+          # Define a data quality check based on the predefined rules as per ODCS.
+          # Example: nullCheck
+#          - rule: <rule-name>
+#
+            # Describe the quality check to be completed.
+            # Example: column should not contain null values
+#            description: <description>
+#
+            # The key performance indicator (KPI) or dimension for data quality.
+            # Example: completeness
+#            dimension: <dimension>
+#
+            # The type of quality check (text, library, sql, custom).
+            # Example: library
+#            type: <type>
+#
+            # The severance of the quality rule (e.g., info, warning, error).
+            # Example: error
+#            severity: <severity>
+#
+            # Consequences of the rule failure (e.g., operational, regulatory).
+            # Example: operational
+#            businessImpact: <business-impact>
+#
+            # Rule execution schedule details.
+            # Example: 0 20 * * *
+#            schedule: <cron-schedule>
+#
+            # The name or type of scheduler used to start the data quality check.
+            # Example: cron
+#            scheduler: <scheduler>
+
+#
+    # Data quality rules at the table level.
+#    quality:
+#
+      # Example: countCheck
+#      - rule: <rule-name>
+#
+        # Example: library
+#        type: <type>
+#
+        # Example: Ensure row count is within expected volume range
+#        description: <description>
+#
+        # Example: completeness
+#        dimension: <dimension>
+#
+        # Method used for quality check.
+        # Example: reconciliation
+#        method: <method>
+#
+        # Example: error
+#        severity: <severity>
+#
+        # Example: operational
+#        businessImpact: <business-impact>
+#
+        # Example: 0 20 * * *
+#        schedule: <cron-schedule>
+#
+        # Example: cron
+#        scheduler: <scheduler>
+
+#
+#    customProperties:
+#
+      # Example: business-key
+#      - property: <property-name>
+#
+        # Example: [txn_ref_dt, rcvr_id]
+#        value:
+#          - <value1>
+#          - <value2>
+
+#
+# Pricing information for the dataset.
+#price:
+#
+  # Subscription price per unit of measure.
+  # Example: 9.95
+#  priceAmount: <price-amount>
+#
+  # Currency of the subscription price.
+  # Example: USD
+#  priceCurrency: <currency>
+#
+  # The unit of measure for calculating cost (e.g., megabyte, gigabyte).
+  # Example: megabyte
+#  priceUnit: <price-unit>
+
+#
+# Team members associated with the dataset.
+#team:
+#
+  # The user's username or email.
+  # Example: ceastwood
+#  - username: <username>
+#
+    # The user's job role (e.g., owner, data steward).
+    # Example: Data Scientist
+#    role: <role>
+#
+    # The date when the user joined the team.
+    # Example: 2022-08-02
+#    dateIn: <date>
+#
+  # Example: daustin
+#  - username: <username>
+#
+    # Example: Owner
+#    role: <role>
+#
+    # The user's description.
+    # Example: Keeper of the grail
+#    description: <description>
+#
+    # Example: 2022-10-01
+#    dateIn: <date>
+
+#
+# A list of roles that will provide user access to the dataset.
+#roles:
+#
+  # Name of the IAM role that provides access to the dataset.
+  # Example: microstrategy_user_opr
+#  - role: <role-name>
+#
+    # The type of access provided by the IAM role.
+    # Example: read
+#    access: <access-type>
+#
+    # The name(s) of the first-level approver(s) of the role.
+    # Example: Reporting Manager
+#    firstLevelApprovers: <approver>
+#
+    # The name(s) of the second-level approver(s) of the role.
+    # Example: mandolorian
+#    secondLevelApprovers: <approver>
+
+#
+# Element (using the element path notation) to do the checks on.
+# Example: tab1.txn_ref_dt
+#slaDefaultElement: <element-path>
+
+#
+# A list of key/value pairs for SLA specific properties.
+#slaProperties:
+#
+  # Specific property in SLA.
+  # Example: latency
+#  - property: <property-name>
+#
+    # Agreement value.
+    # Example: 4
+#    value: <value>
+#
+    # Units (d/day/days for days; y/yr/years for years, etc.).
+    # Example: d
+#    unit: <unit>
+#
+    # Element(s) to check on.
+    # Example: tab1.txn_ref_dt
+#    element: <element-path>
+#
+  # Example: generalAvailability
+#  - property: <property-name>
+#
+    # Example: 2022-05-12T09:30:10-08:00
+#    value: <value>
+
+#
+# Support and communication channels.
+#support:
+#
+  # Channel name or identifier.
+  # Example: #product-help
+#  - channel: <channel-name>
+#
+    # Name of the tool (e.g., email, slack, teams, discord, ticket, other).
+    # Example: slack
+#    tool: <tool>
+#
+    # Access URL using normal URL scheme (https, mailto, etc.).
+    # Example: https://aidaug.slack.com/archives/C05UZRSBKLY
+#    url: <url>
+
+#
+# A list of tags to better categorize the dataset.
+# Example: transactions
+#tags:
+#  - <tag>
+
+#
+# A list of key/value pairs for custom properties.
+#customProperties:
+#
+  # Example: refRulesetName
+#  - property: <property-name>
+#
+    # Example: gcsc.ruleset.name
+#    value: <property-value>
+
+#
+# Timestamp in UTC of when the data contract was created.
+# Example: 2022-11-15T02:59:43+00:00
+#contractCreatedTs: <timestamp>

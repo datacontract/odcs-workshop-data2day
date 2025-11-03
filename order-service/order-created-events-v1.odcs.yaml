@@ -1,0 +1,142 @@
+kind: DataContract
+apiVersion: v3.0.2
+
+id: order-created-events-v1
+name: Order Created Events
+status: active
+version: 1.0.5
+domain: sales
+tenant: Entropy Data
+
+description:
+  purpose: Stream of order creation events for downstream processing
+  limitations: Only contains order creation events, not updates or cancellations
+  usage: Real-time order processing and analytics
+
+servers:
+  - server: production
+    type: kafka
+    host: localhost:9092
+    format: json
+    environment: production
+
+schema:
+  - name: order-created-events
+    physicalName: order-created-events
+    physicalType: topic
+    businessName: Order Created Events
+    description: Kafka topic containing order creation events with nested line items
+    tags: ['orders', 'events', 'streaming']
+    properties:
+      - name: order_id
+        primaryKey: true
+        primaryKeyPosition: 1
+        businessName: Order ID
+        logicalType: string
+        physicalType: string
+        required: true
+        description: Unique identifier for the order
+        classification: public
+        examples:
+          - "a8c38fec-2acd-4b55-883b-4b48572d4a26"
+
+      - name: order_timestamp
+        businessName: Order Timestamp
+        logicalType: date
+        physicalType: string
+        required: true
+        description: Date and time when the order was created
+        classification: public
+        examples:
+          - "2020-01-01T00:18:00Z"
+
+      - name: order_total
+        businessName: Order Total
+        logicalType: integer
+        physicalType: integer
+        required: true
+        description: Total amount of the order in cents
+        classification: public
+        examples:
+          - 29747
+
+      - name: customer_id
+        businessName: Customer ID
+        logicalType: string
+        physicalType: string
+        required: true
+        description: Unique identifier for the customer placing the order
+        examples:
+          - "6GSHKOZIEN"
+
+      - xname: customer_email_address
+        b usinessName: Customer Email Address
+        logicalType: string
+        physicalType: string
+        required: true
+        description: Email address of the customer
+        classification: restricted
+        encryptedName: customer_email_address_encrypted
+        examples:
+          - "test394@example.org"
+
+      - name: line_items
+        businessName: Order Line Items
+        logicalType: array
+        physicalType: array
+        required: true
+        description: List of line items in the order
+        classification: public
+        items:
+          logicalType: object
+          physicalType: object
+          properties:
+            - name: lines_item_id
+              businessName: Line Item ID
+              logicalType: string
+              physicalType: string
+              required: true
+              description: Unique identifier for the line item
+              classification: public
+              examples:
+                - "94aa82c8-50ba-47fb-994a-9b041b4127af"
+
+            - name: order_id
+              businessName: Order ID
+              logicalType: string
+              physicalType: string
+              required: true
+              description: Reference to the parent order
+              classification: public
+              examples:
+                - "a8c38fec-2acd-4b55-883b-4b48572d4a26"
+
+            - name: sku
+              businessName: SKU
+              logicalType: string
+              physicalType: string
+              required: true
+              description: Stock Keeping Unit identifier for the product
+              classification: public
+              examples:
+                - "D3KT74L5EV46T"
+    customProperties:
+      - property: temporalModel
+        value: asdf
+
+team:
+  - username: simon.harrer@entropy-data.com
+    role: Owner
+
+support:
+  - channel: '#checkout-team'
+    tool: slack
+    url: https://entropydata.slack.com/archives/checkout-team
+
+tags:
+  - orders
+  - events
+  - kafka
+  - streaming
+
+contractCreatedTs: "2024-11-02T10:00:00+00:00"
