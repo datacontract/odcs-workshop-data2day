@@ -1,6 +1,6 @@
 # Put your data under contract
 
-1. Set up environment variables for a connection to Databricks using the environment variables provided by the trainers via https://yopad.eu/p/sas-2025-10-15-1day.
+1. Set up environment variables for a connection to Databricks using the environment variables provided by the trainers via https://yopad.eu/p/data2day-2025-11-03.
 ```
 export DATACONTRACT_DATABRICKS_TOKEN=dapi...
 export DATACONTRACT_DATABRICKS_SERVER_HOSTNAME=adb-...x.azuredatabricks.net
